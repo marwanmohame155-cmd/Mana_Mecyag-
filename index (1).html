@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Barbie Makeup Studio</title>
+<meta name="claude:search" content="لعبة مكياج وأزياء للبنات بالعربي المصري. اختاري شخصية من 15، حطي مكياج بأدوات كتير، غيري الشعر والهدوم، وخدي تحديات ونجوم وصور. شبه ألعاب dress-up وmakeover.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ffe3f1;--bg2:#e9d8ff;--cd:#fff;--p:#ff4fa3;--p2:#c86bff;--tx:#4a1d3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b1033;--bg2:#1a0b2e;--cd:#3d1b4a;--tx:#ffe3f1}}
+:root[data-theme=dark]{--bg:#2b1033;--bg2:#1a0b2e;--cd:#3d1b4a;--tx:#ffe3f1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:Tahoma,'Segoe UI',sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--tx);overflow:hidden}
+#app{height:100%;position:relative}
+.s{display:none;flex-direction:column;height:100%;padding:8px 10px;animation:in .3s}
+.s.on{display:flex}
+@keyframes in{from{opacity:0;transform:scale(.97)}}
+h1{text-align:center;margin:4px 0;font-size:26px;background:linear-gradient(90deg,var(--p),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{text-align:center;margin:6px 0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding:6px 0 10px}
+.g button{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:22px;padding:14px 6px;font-size:16px;font-weight:700;box-shadow:0 6px 14px #ff4fa355;transition:transform .15s}
+.g button:active{transform:scale(.93)}
+.g button:first-child{grid-column:1/3;font-size:20px;animation:pu 1.6s infinite}
+@keyframes pu{50%{transform:scale(1.04)}}
+#hv{text-align:center;flex:1;min-height:0}#hv svg{height:100%;max-height:34vh}
+.co{text-align:center;font-weight:700}
+header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ib{width:44px;height:44px;border-radius:50%;background:var(--cd);font-size:20px;box-shadow:0 3px 8px #0002}
+#ban{flex:1;text-align:center;font-size:13px;font-weight:700}
+#ban button{background:var(--p);color:#fff;border-radius:14px;padding:4px 10px;margin-inline-start:6px}
+#stage{flex:1;min-height:0;position:relative;text-align:center}
+#av{height:100%}#av svg{height:100%;max-width:100%}
+.sp{position:absolute;pointer-events:none;font-size:22px;animation:sp .9s forwards}
+@keyframes sp{to{transform:translateY(-50px) scale(1.7);opacity:0}}
+#tabs,.sc{display:flex;gap:7px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+#tabs button{flex:1;white-space:nowrap;background:var(--cd);border-radius:18px;padding:9px 6px;font-weight:700}
+#tabs button.a,.t.a{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+#panel{height:36%;overflow-y:auto;background:var(--cd);border-radius:22px 22px 0 0;padding:8px;box-shadow:0 -4px 14px #ff4fa322}
+.r b{font-size:12px;opacity:.8}
+.c{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:#eee;box-shadow:0 2px 6px #0003;font-size:12px;padding:0;color:#333;transition:transform .15s}
+.c.a{border-color:var(--p);transform:scale(1.15)}
+.c:has(svg){}
+.t{flex:none;background:var(--bg);border-radius:16px;padding:8px 12px;white-space:nowrap}
+.ch{flex:none;width:64px;background:var(--bg);border-radius:16px;padding:2px;border:3px solid transparent}
+.ch.a{border-color:var(--p)}.ch svg{width:56px;height:56px}.ch small{display:block;font-size:11px}
+label{display:block;font-size:13px;margin:4px 0}input[type=range]{width:100%;accent-color:var(--p)}
+.cd{background:var(--cd);border-radius:20px;padding:12px;margin:6px 0;display:flex;align-items:center;gap:10px}
+.cd div{flex:1}.cd button,.bt{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:16px;padding:10px 14px;font-weight:700}
+#gl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;overflow-y:auto}#gl img{width:100%;border-radius:12px}
+#modal{display:none;position:fixed;inset:0;background:#000a;align-items:center;justify-content:center;z-index:9;padding:16px}
+#modal.on{display:flex}#mb{background:var(--cd);border-radius:24px;padding:14px;text-align:center;max-width:380px;max-height:92%;overflow:auto}
+#mb img{max-width:100%;max-height:52vh;border-radius:14px}#mb a{color:var(--p);font-weight:700;margin:6px}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;border-radius:16px;padding:8px 16px;display:none;z-index:10}
+</style></head><body>
+<div id="app">
+<section id="home" class="s on"></section>
+<section id="studio" class="s"><header><button class="ib" onclick="go('home')">→</button><span id="ban"></span><button class="ib" onclick="snap()">📸</button></header><div id="stage"><div id="av"></div></div><nav id="tabs"></nav><div id="panel"></div></section>
+<section id="chal" class="s"></section><section id="gal" class="s"></section><section id="set" class="s"></section>
+</div><div id="modal" onclick="if(event.target==this)this.className=''"><div id="mb"></div></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const SK=['#ffe0cc','#f8cfb0','#e8b48c','#c98f66','#a06a45','#7a4a30'],HC=['#2b1a14','#5a3420','#a0562b','#e8c26a','#ff7eb6','#9b5cff','#4fa8ff','#f5f0ea'],OC=['#ff4fa3','#c86bff','#4fa8ff','#ffd24f','#3ecf9a','#ff6b6b','#ffffff','#222222'],EC=['#5a3420','#2e7d5b','#3b7bd8','#8a8a8a','#9b5cff','#e05a9c'],SH=['#ff7eb6','#d62839','#ffffff','#3b2a2a'];
+const FACE=[[46,50,46],[42,58,42],[47,54,30],[40,52,40],[44,60,34]];
+const HAIR=['طويل ناعم','كاريه','كيرلي','ذيل حصان','كعكة','ضفايير','موجات','بيكسي'],OUT=['فستان سهرة','كاجوال','أميرة','عصري','رياضي','حلو'],LIPS=['مليانة','رفيعة','قلب','عريضة'],EYES=['دايرة','لوزي','قطة','واسعة'],BROW=['مستقيم','مقوس','عريض','رفيع'],FN=['دايرة','بيضاوي','قلب','طويل','ناعم'];
+const NM=['نور','ليلى','سلمى','مريم','ياسمين','هنا','جنى','فريدة','دانا','رنا','نادين','سارة','لمار','ملك','تالين'];
+const mk=i=>({id:i,skin:SK[(i*5)%6],face:i%5,eye:(i*3)%4,ec:EC[(i*5)%6],br:(i*7)%4,lp:(i*3)%4,hs:i%8,hc:HC[(i*3+i%2)%8],out:(i*5)%6,oc:OC[(i*3)%8],shoe:i%4,bag:i%3,gl:i%5==4?i%3+1:0,hat:i%5==2?1:0});
+const pk=['#ffb6d5','#ff7eb6','#c9a0ff','#9b5cff','#ffb36b','#d9774a'],dk=['#111111','#4a2a1a','#2b3a8c','#6b2fa0','#0e6b5a','#8c1d4a'],lp=['#ff9ec7','#e83e8c','#c58bff','#8d3fc4','#ff6b4a','#c2452e'];
+const T=[['fd','كريم أساس',SK],['cn','كونسيلر',['#ffe9d6','#f5d0b0','#e8bd98','#d6a37a','#fff0f5','#f0d5ff']],['bl','بلاشر',pk],['hl','هايلايتر',['#ffffff','#fff3b0','#ffe1f0','#e6d4ff','#ffe8c9','#dff6ff']],['es','آيشادو',pk],['el','آيلاينر',dk],['ms','ماسكارا',dk],['ls','رموش',dk],['lp','روج',lp],['ln','محدد شفاه',['#c2185b','#8e1b4a','#7b3fa0','#5a2a7a','#b23a2a','#7a3a22']],['gl','ملمع شفاه',['#ffffff','#ffd1e8','#ffe6a8','#e0ccff','#ffd0c0','#cdeeff']],['lens','عدسات',['#2e9bd8','#2e7d5b','#9b5cff','#e05a9c','#d9a23a','#555555']],['br','رسم حواجب',['#2b1a14','#5a3420','#a0562b','#7a7a7a','#9b5cff','#ff4fa3']],['art','رسومات',['✨','💗','🌸','⭐','🦋','🍓']]];
+let S=mk(0),M={},P={coins:0,stars:{},sound:1,music:0,dark:0},G=[],tab='chars',tk=0,cur=null;
+try{const d=JSON.parse(localStorage.getItem('bms'));if(d){S=d.S||S;M=d.M||M;P=Object.assign(P,d.P)}G=JSON.parse(localStorage.getItem('bms_g'))||[]}catch(e){}
+function save(){try{localStorage.setItem('bms',JSON.stringify({S,M,P}))}catch(e){}}
+function av(s,m,vb){
+const [w,h,r]=FACE[s.face],[er,ey]=[[9,9],[11,7],[11,6],[11,10]][s.eye],o=k=>m[k]?(m[k].i||70)/100:0,z=k=>m[k]?(m[k].s||50)/50:1,c=k=>m[k]&&m[k].c,hc=s.hc,sk=s.skin,t=95-h,x1=100-w-3,x2=100+w+3,oc=s.oc;
+let x=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb||'0 0 200 300'}"><defs><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+const pl=(a)=>`<path d="${a}" stroke="${hc}" stroke-width="16" fill="none" stroke-dasharray="14 3" stroke-linecap="round"/>`;
+x+=[`<path d="M50 90Q46 25 100 25Q154 25 150 90L156 205Q100 222 44 205Z" fill="${hc}"/>`,`<path d="M52 95Q48 28 100 28Q152 28 148 95L150 140Q100 152 50 140Z" fill="${hc}"/>`,
+[...Array(14)].map((_,i)=>{const a=i/13*Math.PI;return `<circle cx="${100-Math.cos(a)*58}" cy="${100-Math.sin(a)*52+(i%2)*6}" r="17" fill="${hc}"/>`}).join('')+[[48,140,16],[152,140,16],[46,165,14],[154,165,14]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${hc}"/>`).join(''),
+`<path d="M135 45Q195 40 178 150Q165 95 140 80Z" fill="${hc}"/><ellipse cx="100" cy="70" rx="54" ry="48" fill="${hc}"/>`,`<circle cx="100" cy="24" r="20" fill="${hc}"/><ellipse cx="100" cy="70" rx="54" ry="48" fill="${hc}"/>`,
+`<ellipse cx="100" cy="70" rx="54" ry="48" fill="${hc}"/>`+pl('M50 90Q38 150 52 215')+pl('M150 90Q162 150 148 215'),`<path d="M50 90Q46 25 100 25Q154 25 150 90Q165 130 150 160Q140 190 156 215Q100 205 44 215Q60 190 50 160Q35 130 50 90Z" fill="${hc}"/>`,`<ellipse cx="100" cy="68" rx="54" ry="46" fill="${hc}"/>`][s.hs];
+x+=`<rect x="90" y="140" width="20" height="30" fill="${sk}"/><rect x="58" y="165" width="14" height="75" rx="7" fill="${sk}"/><rect x="128" y="165" width="14" height="75" rx="7" fill="${sk}"/>`;
+const lg=`<rect x="82" y="235" width="13" height="50" fill="${sk}"/><rect x="105" y="235" width="13" height="50" fill="${sk}"/>`;
+x+=[`<path d="M72 168Q100 152 128 168L142 292H58Z" fill="${oc}"/><path d="M72 168Q100 152 128 168L124 190Q100 178 76 190Z" fill="#fff" opacity=".3"/>`,`<rect x="72" y="166" width="56" height="52" rx="10" fill="${oc}"/><rect x="76" y="216" width="22" height="70" fill="#4a6fa5"/><rect x="102" y="216" width="22" height="70" fill="#4a6fa5"/>`,`<path d="M78 166h44l6 30L172 292H28L72 196Z" fill="${oc}"/><circle cx="100" cy="190" r="4" fill="#fff"/>`,lg+`<rect x="72" y="166" width="56" height="50" rx="6" fill="${oc}"/><path d="M76 214h48l8 40H68Z" fill="#2a2a35"/>`,lg+`<rect x="74" y="166" width="52" height="46" rx="8" fill="${oc}"/><rect x="76" y="210" width="48" height="30" rx="6" fill="#333"/>`,lg+`<path d="M76 168Q100 156 124 168L136 250H64Z" fill="${oc}"/>`][s.out];
+x+=`<ellipse cx="88" cy="291" rx="12" ry="6" fill="${SH[s.shoe]}"/><ellipse cx="112" cy="291" rx="12" ry="6" fill="${SH[s.shoe]}"/>`;
+if(s.bag)x+=`<path d="M140 232Q150 205 160 232" stroke="#555" fill="none" stroke-width="2"/><rect x="136" y="230" width="30" height="24" rx="6" fill="${['#ff4fa3','#c86bff','#ffd24f'][s.bag-1]}"/>`;
+x+=`<circle cx="${100-w}" cy="98" r="6" fill="${sk}"/><circle cx="${100+w}" cy="98" r="6" fill="${sk}"/><rect x="${100-w}" y="${t}" width="${2*w}" height="${2*h}" rx="${r}" fill="${sk}"/>`;
+if(m.fd)x+=`<rect x="${100-w}" y="${t}" width="${2*w}" height="${2*h}" rx="${r}" fill="${c('fd')}" opacity="${.2+.6*o('fd')}"/>`;
+if(m.cn)x+=[78,122].map(a=>`<ellipse cx="${a}" cy="102" rx="${8*z('cn')}" ry="3.5" fill="${c('cn')}" opacity="${.3+.6*o('cn')}"/>`).join('');
+if(m.bl)x+=[100-w+10,100+w-10].map(a=>`<circle cx="${a}" cy="113" r="${10*z('bl')}" fill="${c('bl')}" opacity="${.2+.6*o('bl')}" filter="url(#bl)"/>`).join('');
+if(m.hl)x+=`<ellipse cx="100" cy="103" rx="2.5" ry="7" fill="${c('hl')}" opacity="${.3+.6*o('hl')}" filter="url(#bl)"/>`+[100-w+12,100+w-12].map(a=>`<ellipse cx="${a}" cy="103" rx="${7*z('hl')}" ry="3" fill="${c('hl')}" opacity="${.3+.6*o('hl')}" filter="url(#bl)"/>`).join('');
+x+=`<path d="M98 104Q100 108 102 104" stroke="#a06a5a" fill="none" opacity=".6"/>`;
+const eye=(e,g)=>{let a='';
+if(m.es)a+=`<ellipse cx="${e}" cy="${86-ey*.2}" rx="${er+5*z('es')}" ry="${7*z('es')}" fill="${c('es')}" opacity="${.15+.7*o('es')}" filter="url(#bl)"/>`;
+const ir=Math.min(er,ey)*.85,lc=c('lens')||s.ec,B=`M${e-er} 92Q${e} ${92-ey*1.5} ${e+er} 92`;
+a+=`<ellipse cx="${e}" cy="92" rx="${er}" ry="${ey}" fill="#fff" stroke="#6b4a4a" stroke-width=".8"/><circle cx="${e}" cy="92" r="${ir}" fill="${lc}"/><circle cx="${e}" cy="92" r="${ir*.5}" fill="#111"/><circle cx="${e+ir*.35}" cy="${92-ir*.35}" r="${ir*.25}" fill="#fff"/><path d="${B}" stroke="#3a2a2a" stroke-width="1.6" fill="none"/>`;
+if(m.el)a+=`<path d="${B}L${e+g*(er+5*z('el'))} ${92-4*z('el')}" stroke="${c('el')}" stroke-width="${1+2.5*o('el')}" fill="none"/>`;
+const lash=(k,n,L,wd)=>{for(let q=0;q<n;q++){const u=-1+2*q/(n-1),px=e+u*er,py=92-ey*.75*(1-u*u)*2*.5*1.0;a+=`<line x1="${px}" y1="${py}" x2="${px+g*(u+1)*2.5}" y2="${py-L*z(k)}" stroke="${c(k)}" stroke-width="${wd}" stroke-linecap="round"/>`}};
+if(m.ms)lash('ms',5,5,1.2);if(m.ls)lash('ls',7,8,1.8);
+const ba=[0,7,3,5][s.br];a+=`<path d="M${e-12} 77Q${e} ${75-ba} ${e+12} 77" stroke="${c('br')||'#3a2418'}" stroke-width="${[3,3,6,1.8][s.br]}" fill="none" stroke-linecap="round" opacity="${m.br?.4+.6*o('br'):.8}"/>`;return a};
+x+=eye(78,-1)+eye(122,1);
+const lw=[11,8,10,14][s.lp],th=[5,3,6,4][s.lp],ly=125,lpP=`M${100-lw} ${ly}Q${100-lw/2} ${ly-th-1} 100 ${ly-th+1}Q${100+lw/2} ${ly-th-1} ${100+lw} ${ly}Q100 ${ly+th*2} ${100-lw} ${ly}Z`;
+x+=`<path d="${lpP}" fill="${c('lp')||'#e8788c'}" opacity="${m.lp?.45+.55*o('lp'):.75}"/>`;
+if(m.ln)x+=`<path d="${lpP}" fill="none" stroke="${c('ln')}" stroke-width="${1+1.5*o('ln')}" opacity=".9"/>`;
+if(m.gl)x+=`<ellipse cx="100" cy="${ly+th*.5}" rx="${lw*.45*z('gl')}" ry="2" fill="${c('gl')}" opacity="${.3+.5*o('gl')}"/>`;
+if(m.art)x+=[[64,116],[136,116]].map(a=>`<text x="${a[0]}" y="${a[1]}" font-size="${13*z('art')}" text-anchor="middle" opacity="${.4+.6*o('art')}">${c('art')}</text>`).join('');
+const bg=[1,5,7].includes(s.hs);
+x+=`<path d="M${x1} ${t+34}Q${x1} ${t-14} 100 ${t-12}Q${x2} ${t-14} ${x2} ${t+34}`+(bg?`L${x2} ${t+22}Q100 ${t+34} ${x1} ${t+22}Z`:`Q${100+w-14} ${t+6} 100 ${t+16}Q${100-w+14} ${t+6} ${x1} ${t+34}Z`)+`" fill="${hc}"/>`;
+if(s.gl==1)x+=`<circle cx="78" cy="92" r="13" fill="none" stroke="#333" stroke-width="2"/><circle cx="122" cy="92" r="13" fill="none" stroke="#333" stroke-width="2"/><path d="M91 92h18" stroke="#333" stroke-width="2"/>`;
+if(s.gl==2)x+=`<path d="M62 86Q78 82 92 90Q92 106 76 106Q62 104 62 86Z M138 86Q122 82 108 90Q108 106 124 106Q138 104 138 86Z" fill="none" stroke="#d62839" stroke-width="2.5"/><path d="M92 90h16" stroke="#d62839" stroke-width="2"/>`;
+if(s.gl==3)x+=`<rect x="62" y="82" width="32" height="22" rx="10" fill="#2a1a3a" opacity=".85"/><rect x="106" y="82" width="32" height="22" rx="10" fill="#2a1a3a" opacity=".85"/><path d="M94 90h12" stroke="#2a1a3a" stroke-width="2"/>`;
+x+=[``,`<path d="M70 ${t+10}L76 ${t-14}L90 ${t+2}L100 ${t-18}L110 ${t+2}L124 ${t-14}L130 ${t+10}Z" fill="#ffd24f" stroke="#e0a800" stroke-width="2"/>`,`<path d="M${x1} ${t+30}Q100 ${t-40} ${x2} ${t+30}" stroke="#ff4fa3" stroke-width="6" fill="none"/>`,`<path d="M122 ${t+4}L148 ${t-8}V${t+20}Z M122 ${t+4}L96 ${t-8}V${t+20}Z" fill="#ff4fa3"/><circle cx="122" cy="${t+4}" r="6" fill="#e83e8c"/>`,`<text x="124" y="${t+10}" font-size="26" text-anchor="middle">🌸</text>`][s.hat];
+return x+'</svg>'}
+const LST={};
+function row(l,k,it,cu){LST[k]=it.map(a=>a[1]);return `<div class="r"><b>${l}</b><div class="sc">${it.map((a,i)=>`<button class="${a[2]?'c':'t'}${a[1]===cu?' a':''}"${a[2]&&a[2]!='-'?` style="background:${a[2]}"`:''} onclick="PK('${k}',${i})">${a[0]}</button>`).join('')}</div></div>`}
+const cols=a=>a.map(q=>['',q,q]),lbl=a=>a.map((q,i)=>[q,i]);
+function PK(k,i){S[k]=LST[k][i];beep(880);spark();render()}
+function SC(i){S=mk(i);spark();render()}
+function MK(i){const d=T[tk],cv=d[2][i],p=M[d[0]];M[d[0]]={c:cv,i:p?p.i:70,s:p?p.s:50};beep(990);spark();render()}
+function MX(){delete M[T[tk][0]];render()}
+function SL(k,v){M[T[tk][0]][k]=+v;$('#av').innerHTML=av(S,M);save()}
+function spark(){const st=$('#stage');for(let i=0;i<6;i++){const e=document.createElement('i');e.className='sp';e.textContent=['✨','⭐','💖'][i%3];e.style.cssText=`left:${30+Math.random()*40}%;top:${15+Math.random()*50}%`;st.appendChild(e);setTimeout(()=>e.remove(),900)}}
+let AC,mi;function beep(f=660,d=.08,v=.07){if(!P.sound)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function music(){clearInterval(mi);if(!P.music)return;let n=0;const q=[523,659,784,659,587,698,880,698];mi=setInterval(()=>beep(q[n++%8],.3,.03),450)}
+document.addEventListener('click',e=>{if(e.target.closest('button'))beep(700)});
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const TB=[['chars','👸 شخصيات'],['makeup','💄 مكياج'],['hair','💇‍♀️ شعر'],['clothes','👗 هدوم']];
+function render(){
+$('#av').innerHTML=av(S,M);
+$('#tabs').innerHTML=TB.map(a=>`<button class="${a[0]==tab?'a':''}" onclick="tab='${a[0]}';render()">${a[1]}</button>`).join('');
+$('#ban').innerHTML=cur!=null?`🏆 ${CH[cur].n}<button onclick="fin()">خلصت ✔</button>`:'';
+let h='';
+if(tab=='chars')h=`<div class="sc">${NM.map((n,i)=>`<button class="ch${S.id==i?' a':''}" onclick="SC(${i})">${av(mk(i),{},'45 20 110 120')}<small>${n}</small></button>`).join('')}</div>`+row('البشرة','skin',cols(SK),S.skin)+row('شكل الوش','face',lbl(FN),S.face)+row('العيون','eye',lbl(EYES),S.eye)+row('لون العين','ec',cols(EC),S.ec)+row('الحواجب','br',lbl(BROW),S.br)+row('الشفايف','lp',lbl(LIPS),S.lp);
+if(tab=='hair')h=row('القصّة','hs',lbl(HAIR),S.hs)+row('لون الشعر','hc',cols(HC),S.hc);
+if(tab=='clothes')h=row('الهدوم','out',lbl(OUT),S.out)+row('لون الهدوم','oc',cols(OC),S.oc)+row('الجزمة','shoe',cols(SH),S.shoe)+row('الشنطة','bag',[['❌',0],['👜',1,'#ff4fa3'],['👜',2,'#c86bff'],['👜',3,'#ffd24f']],S.bag)+row('النضارة','gl',lbl(['بدون','دايرة','قطة','شمس']),S.gl)+row('تاج وإكسسوار','hat',lbl(['بدون','👑 تاج','طوق','فيونكة','وردة']),S.hat);
+if(tab=='makeup'){const d=T[tk],p=M[d[0]];h=`<div class="sc">${T.map((a,i)=>`<button class="t${i==tk?' a':''}" onclick="tk=${i};render()">${a[1]}</button>`).join('')}</div><div class="sc">${d[2].map((q,i)=>d[0]=='art'?`<button class="c${p&&p.c==q?' a':''}" onclick="MK(${i})">${q}</button>`:`<button class="c${p&&p.c==q?' a':''}" style="background:${q}" onclick="MK(${i})"></button>`).join('')}<button class="t" onclick="MX()">✖ شيلي</button></div>`+(p?`<label>الشدة <input type="range" min="10" max="100" value="${p.i}" oninput="SL('i',this.value)"></label><label>الحجم <input type="range" min="20" max="100" value="${p.s}" oninput="SL('s',this.value)"></label>`:'<p style="text-align:center;font-size:13px">اختاري لون وجرّبي 💗</p>')}
+$('#panel').innerHTML=h;save()}
+const st3=n=>'⭐'.repeat(n)+'☆'.repeat(3-n),ln=Object.keys;
+const same=(a)=>{const g=a.map(k=>M[k]?T.find(q=>q[0]==k)[2].indexOf(M[k].c)>>1:-1).filter(q=>q>=0);return g.length==0?0:g.length==3&&new Set(g).size==1?3:g.length>=2&&new Set(g).size<g.length?2:1};
+const CH=[{n:'تحدي المكياج اليومي',d:'حطي 5 أدوات مكياج أو أكتر',f:()=>{const n=ln(M).length;return n>=8?3:n>=5?2:n>=2?1:0}},
+{n:'إطلالة الأميرة',d:'فستان أميرة + تاج + روج وبلاشر',f:()=>(S.out==2)+(S.hat==1)+!!(M.lp&&M.bl)},
+{n:'تحدي السهرة',d:'فستان سهرة + آيلاينر وماسكارا + آيشادو وروج',f:()=>(S.out==0)+!!(M.el&&M.ms)+!!(M.es&&M.lp)},
+{n:'تحدي ألوان المكياج',d:'آيشادو وبلاشر وروج من نفس درجة الألوان',f:()=>same(['es','bl','lp'])}];
+function chal(){$('#chal').innerHTML=`<header><button class="ib" onclick="go('home')">→</button><h2>🏆 المسابقات</h2><span class="ib" style="font-size:13px;display:grid;place-items:center">${P.coins}⭐</span></header>`+CH.map((q,i)=>`<div class="cd"><div><b>${q.n}</b><br><small>${q.d}</small><br>${st3(P.stars[i]||0)}</div><button onclick="cur=${i};go('studio','makeup')">يلا</button></div>`).join('')}
+function fin(){const i=cur,n=CH[i].f(),old=P.stars[i]||0;if(n>old){P.coins+=(n-old)*10;P.stars[i]=n}cur=null;save();beep(1200,.3);$('#mb').innerHTML=`<h2>${n?'برافو! 🎉':'حاولي تاني 💪'}</h2><div style="font-size:34px">${st3(n)}</div><p>${n?'كسبتي جايزة: '+n*10+' ⭐':'كمّلي الشروط عشان تاخدي نجوم'}</p><button class="bt" onclick="$('#modal').className='';go('chal')">تمام</button>`;$('#modal').className='on';render()}
+function gal(){$('#gal').innerHTML=`<header><button class="ib" onclick="go('home')">→</button><h2>🖼️ معرض الصور</h2><span class="ib"></span></header>`+(G.length?`<div id="gl">${G.map((d,i)=>`<img src="${d}" onclick="show(${i})">`).join('')}</div>`:'<p style="text-align:center;margin-top:30px">لسه مفيش صور. دوسي 📸 في الاستوديو</p>')}
+function show(i){const d=G[i];$('#mb').innerHTML=`<img src="${d}"><p style="font-size:12px">اضغطي مطولاً على الصورة عشان تحفظيها</p><a href="${d}" download="look.jpg">⬇ حفظ</a><button class="bt" onclick="shr(${i})">مشاركة 📤</button> <button class="bt" onclick="$('#modal').className='';go('studio','makeup')">تعديل ✏️</button> <button class="bt" onclick="G.splice(${i},1);sg();$('#modal').className='';gal()">مسح 🗑</button>`;$('#modal').className='on'}
+function sg(){try{localStorage.setItem('bms_g',JSON.stringify(G))}catch(e){}}
+async function shr(i){try{const b=atob(G[i].split(',')[1]),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);const f=new File([u],'look.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Barbie Makeup Studio'});else toast('احفظيها بالضغط المطوّل')}catch(e){toast('احفظيها بالضغط المطوّل')}}
+function snap(){const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=600;c.height=900;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,900);g.addColorStop(0,'#ffd1e8');g.addColorStop(1,'#e6d4ff');x.fillStyle=g;x.fillRect(0,0,600,900);x.drawImage(img,0,0,600,900);x.font='bold 30px sans-serif';x.fillStyle='#e83e8c';x.fillText('Barbie Makeup Studio',140,880);G.unshift(c.toDataURL('image/jpeg',.8));G=G.slice(0,12);sg();beep(1400,.2);show(0)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(av(S,M).replace('<svg ','<svg width="600" height="900" '))}
+function set(){$('#set').innerHTML=`<header><button class="ib" onclick="go('home')">→</button><h2>⚙️ الإعدادات</h2><span class="ib"></span></header>`+[['🔊 المؤثرات الصوتية','sound'],['🎵 موسيقى الخلفية','music'],['🌙 الوضع الليلي','dark']].map(a=>`<div class="cd"><div>${a[0]}</div><button onclick="tg('${a[1]}')">${P[a[1]]?'شغّال':'مقفول'}</button></div>`).join('')+`<div class="cd"><div>مسح كل التقدم والصور</div><button onclick="rs()">مسح</button></div>`}
+function tg(k){P[k]=P[k]?0:1;if(k=='dark')dk_();music();save();set()}
+function dk_(){document.documentElement.dataset.theme=P.dark?'dark':'light'}
+function rs(){S=mk(0);M={};P.coins=0;P.stars={};G=[];sg();save();go('home')}
+function home(){$('#home').innerHTML=`<h1>💗 Barbie<br>Makeup Studio</h1><div id="hv">${av(S,M,'30 10 140 200')}</div><div class="co">⭐ ${P.coins}</div><div class="g">${[['▶️ ابدأ اللعب','studio','makeup'],['👸 اختيار الشخصية','studio','chars'],['💄 استوديو المكياج','studio','makeup'],['💇‍♀️ تسريحات الشعر','studio','hair'],['👗 دولاب الهدوم','studio','clothes'],['🏆 المسابقات','chal'],['🖼️ معرض الصور','gal'],['⚙️ الإعدادات','set']].map(a=>`<button onclick="go('${a[1]}'${a[2]?`,'${a[2]}'`:''})">${a[0]}</button>`).join('')}</div>`}
+function go(id,t){document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));$('#'+id).classList.add('on');if(t)tab=t;if(id!='studio'&&id!='chal')cur=id=='home'?null:cur;({home,studio:render,chal,gal,set})[id]()}
+if(P.dark)dk_();home();
+</script></body></html>
